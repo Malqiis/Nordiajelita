@@ -5610,6 +5610,11 @@ body.comments-page {
         align-items: center;
     }
 
+    .hero-text p {
+        max-width: 100%;
+        width: 100%;
+    }
+
     nav {
         flex-wrap: wrap;
         justify-content: center;
