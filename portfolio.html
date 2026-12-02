@@ -5,6 +5,159 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .portfolio-top-header,
+        .portfolio-header,
+        .portfolio-banner {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .curved-title {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 12px;
+        }
+
+        .portfolio-book {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .book-page,
+        .portfolio-item,
+        .portfolio-mmd,
+        .portfolio-image,
+        .mmd-image {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .portfolio-image img,
+        .mmd-image img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .portfolio-bottom,
+        .portfolio-green {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 1200px;
+            min-width: 0 !important;
+            margin: 24px auto;
+            padding: 20px;
+        }
+
+        .portfolio-video,
+        .green-image,
+        .portfolio-video video,
+        .green-image video {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto;
+            display: block;
+        }
+
+        .book-spiral {
+            display: none;
+        }
+
+        /* Tablet (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .portfolio-book {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 16px;
+            }
+
+            .portfolio-bottom,
+            .portfolio-green {
+                padding: 18px 16px;
+            }
+        }
+
+        /* Phone (max-width: 640px) */
+        @media (max-width: 640px) {
+            .portfolio-book {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 0 12px;
+                margin: 16px auto;
+            }
+
+            nav {
+                gap: 6px;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            .portfolio-item h3,
+            .portfolio-mmd h3,
+            .portfolio-bottom h3,
+            .portfolio-green h3 {
+                font-size: clamp(18px, 5.5vw, 22px);
+            }
+
+            .portfolio-item p,
+            .portfolio-mmd p,
+            .portfolio-bottom p,
+            .portfolio-green p {
+                font-size: 14px;
+                line-height: 1.55;
+            }
+
+            .portfolio-bottom,
+            .portfolio-green {
+                padding: 16px 12px;
+                margin: 16px auto;
+            }
+        }
+    </style>
 </head>
 
 <body class="portfolio-page">

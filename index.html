@@ -42,7 +42,7 @@
             padding: 8px 12px;
         }
 
-        /* Fix narrow text wrapping on mobile/tablet/laptop */
+        /* Hero Section */
         .hero {
             display: flex;
             flex-wrap: wrap;
@@ -82,6 +82,7 @@
             display: block;
         }
 
+        /* Schedule & Polaroids Row */
         .schedule-friends-row {
             display: flex;
             flex-wrap: wrap;
@@ -89,18 +90,53 @@
             align-items: flex-start;
             justify-content: space-between;
             width: 100%;
+            max-width: 100%;
         }
 
         .schedule-section {
-            flex: 1 1 360px;
-            min-width: 0;
-            max-width: 100%;
+            flex: 1 1 380px;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        /* Prevent Class Schedule card from overflowing horizontally */
+        .schedule-machine,
+        .receipt-paper,
+        .receipt-header,
+        .receipt-footer,
+        .receipt-zigzag {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .schedule-slot {
+            max-width: 75% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .receipt-table {
+            width: 100% !important;
+            max-width: 100% !important;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .receipt-table th,
+        .receipt-table td {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .friends-floating-collage {
             flex: 1.4 1 460px;
-            min-width: 0;
-            max-width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
         }
 
         .polaroid-grid-random {
@@ -108,11 +144,7 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
             align-items: center;
-        }
-
-        .receipt-table {
             width: 100%;
-            border-collapse: collapse;
         }
 
         /* Tablet (max-width: 1024px) */
@@ -148,6 +180,12 @@
             .friends-floating-collage {
                 flex: none;
                 width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .schedule-machine {
+                max-width: 560px !important;
+                margin: 0 auto !important;
             }
 
             .polaroid-grid-random {
@@ -159,7 +197,7 @@
         /* Phone (max-width: 640px) */
         @media (max-width: 640px) {
             .container {
-                padding: 0 14px;
+                padding: 0 12px;
             }
 
             nav {
@@ -176,22 +214,23 @@
                 align-items: stretch;
                 text-align: left;
                 gap: 16px;
+                padding: 18px 14px !important;
             }
 
             .hero-text {
                 flex: none;
                 width: 100% !important;
-                padding: 0 4px;
+                padding: 0 !important;
             }
 
             .hero-text h1 {
-                font-size: clamp(26px, 7vw, 34px) !important;
+                font-size: clamp(24px, 7vw, 32px) !important;
                 line-height: 1.2 !important;
                 text-align: left !important;
             }
 
             .hero-text p {
-                font-size: 14.5px !important;
+                font-size: 14px !important;
                 line-height: 1.65 !important;
                 text-align: left !important;
             }
@@ -199,8 +238,51 @@
             .hero-image {
                 flex: none;
                 width: 100%;
-                max-width: 250px;
+                max-width: 240px;
                 margin: 0 auto;
+            }
+
+            /* Fit Class Schedule cleanly inside mobile viewport */
+            .schedule-machine {
+                padding: 14px 10px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .receipt-paper {
+                padding: 16px 10px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .receipt-header h2 {
+                font-size: 20px !important;
+            }
+
+            .receipt-subtitle {
+                font-size: 11px !important;
+            }
+
+            .receipt-table th:nth-child(1),
+            .receipt-table td:nth-child(1) {
+                width: 17%;
+            }
+
+            .receipt-table th:nth-child(2),
+            .receipt-table td:nth-child(2) {
+                width: 53%;
+            }
+
+            .receipt-table th:nth-child(3),
+            .receipt-table td:nth-child(3) {
+                width: 30%;
+            }
+
+            .receipt-table th,
+            .receipt-table td {
+                font-size: 11.5px !important;
+                padding: 6px 3px !important;
+                line-height: 1.35 !important;
             }
 
             .polaroid-grid-random {
@@ -219,12 +301,6 @@
                 margin: 0 auto;
                 width: 100%;
                 max-width: 320px;
-            }
-
-            .receipt-table th,
-            .receipt-table td {
-                font-size: 12px;
-                padding: 6px 4px;
             }
         }
     </style>

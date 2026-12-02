@@ -6,6 +6,163 @@
     <title>My Video — Spin Wheel</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Lilita+One&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .video-main-container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 20px 20px 48px;
+        }
+
+        .portfolio-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 12px;
+        }
+
+        .pink-scroll-banner {
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .my-video-swash-title {
+            font-size: clamp(26px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 0;
+            text-align: center;
+        }
+
+        .wheel-video-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 28px;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .wheel-card,
+        .video-stage-card {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .wheel-ring {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            max-width: 82vw;
+            max-height: 82vw;
+            margin: 0 auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 3.6s cubic-bezier(0.18, 0.88, 0.22, 1);
+        }
+
+        .cat-wheel-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.15;
+            text-align: center;
+            color: #2b2623;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .video-player-box,
+        .video-player-box video {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+        }
+
+        /* Tablet (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .video-main-container {
+                padding: 18px 16px 40px;
+            }
+
+            .wheel-video-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .wheel-ring {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        /* Phone (max-width: 640px) */
+        @media (max-width: 640px) {
+            .video-main-container {
+                padding: 14px 12px 32px;
+            }
+
+            .portfolio-nav {
+                gap: 6px;
+            }
+
+            .portfolio-nav a {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            .wheel-ring {
+                width: 270px;
+                height: 270px;
+            }
+
+            .cat-wheel-label {
+                font-size: 9.5px;
+            }
+
+            .btn-spin-wheel {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            .video-stage-header h1 {
+                font-size: clamp(20px, 6vw, 28px);
+            }
+
+            .video-activity-desc {
+                font-size: 13.5px;
+                line-height: 1.55;
+            }
+        }
+    </style>
 </head>
 
 <body class="video-page">
@@ -123,7 +280,7 @@
                 }
             ];
 
-           const wheelEl = document.getElementById("categoryWheel");
+            const wheelEl = document.getElementById("categoryWheel");
             const spinBtn = document.getElementById("spinWheelBtn");
             const hintEl = document.getElementById("wheelHintText");
             const badgeEl = document.getElementById("currentCategoryBadge");
@@ -143,11 +300,18 @@
             });
             wheelEl.style.background = `conic-gradient(${stops.join(", ")})`;
 
+            function getLabelRadius() {
+                const wheelWidth = wheelEl.getBoundingClientRect().width || 320;
+                return Math.round(wheelWidth * 0.34);
+            }
+
+            const radius = getLabelRadius();
+
             CATEGORIES.forEach((cat, i) => {
                 const lbl = document.createElement("div");
                 lbl.className = "cat-wheel-label";
                 const midAngle = i * sliceDeg + sliceDeg / 2;
-                lbl.style.transform = `translate(-50%, -50%) rotate(${midAngle}deg) translateY(-120px) rotate(${-midAngle}deg)`;
+                lbl.style.transform = `translate(-50%, -50%) rotate(${midAngle}deg) translateY(-${radius}px) rotate(${-midAngle}deg)`;
                 lbl.innerHTML = cat.label.replace("\n", "<br>");
                 wheelEl.appendChild(lbl);
             });
