@@ -6,6 +6,164 @@
     <title>My Personal Website</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lilita+One&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Responsive adjustments for Laptop, Tablet, and Phone */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .welcome-curve {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 12px;
+        }
+
+        .hero-image img,
+        .polaroid-img-wrap img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .schedule-friends-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .schedule-section {
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+
+        .friends-floating-collage {
+            flex: 1.4 1 460px;
+            min-width: 0;
+        }
+
+        .polaroid-grid-random {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: center;
+        }
+
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* Tablet (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .schedule-friends-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 24px;
+            }
+
+            .schedule-section,
+            .friends-floating-collage {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .polaroid-grid-random {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+
+        /* Phone (max-width: 640px) */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            nav {
+                gap: 6px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 6px 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(24px, 7vw, 34px);
+            }
+
+            .hero-text p {
+                font-size: 14px;
+                line-height: 1.6;
+                text-align: left;
+            }
+
+            .hero-image {
+                width: 100%;
+                max-width: 260px;
+                margin: 0 auto;
+            }
+
+            .polaroid-grid-random {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .polaroid-card,
+            .scrap-note {
+                transform: none !important;
+                position: relative !important;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                bottom: auto !important;
+                margin: 0 auto;
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .receipt-table th,
+            .receipt-table td {
+                font-size: 12px;
+                padding: 6px 4px;
+            }
+        }
+    </style>
 </head>
 
 <body class="home-page">
@@ -61,7 +219,7 @@
             </div>
 
             <div class="hero-image">
-                <img src="images/profile.jpg" alt="Sitti Nordia Profile Picture" onerror="this.style.display='none'">
+                <img src="images/profile.jpg" alt="Sitti Nordia Profile Picture">
             </div>
         </section>
 
