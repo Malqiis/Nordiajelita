@@ -22,6 +22,7 @@
         .portfolio-banner {
             width: 100%;
             max-width: 100%;
+            overflow: hidden;
         }
 
         .curved-title {
@@ -30,6 +31,10 @@
             height: auto;
             display: block;
             margin: 0 auto;
+        }
+
+        .curved-title text {
+            font-size: 56px;
         }
 
         nav {
@@ -106,6 +111,10 @@
 
         /* Tablet (max-width: 1024px) */
         @media (max-width: 1024px) {
+            .curved-title text {
+                font-size: 52px;
+            }
+
             .portfolio-book {
                 grid-template-columns: 1fr;
                 gap: 20px;
@@ -120,6 +129,10 @@
 
         /* Phone (max-width: 640px) */
         @media (max-width: 640px) {
+            .curved-title text {
+                font-size: 44px;
+            }
+
             .portfolio-book {
                 grid-template-columns: 1fr;
                 gap: 16px;
@@ -178,7 +191,7 @@
         <div class="portfolio-banner">
             <svg class="curved-title" viewBox="0 0 700 130">
                 <defs>
-                    <path id="title-curve" d="M 42,98 Q 350,140 700,91"/>
+                    <path id="title-curve" d="M 65,92 Q 350,132 635,92"/>
                 </defs>
                 <text>
                     <textPath href="#title-curve" startOffset="50%" text-anchor="middle">

@@ -19,11 +19,18 @@
 
         .biodata-top-header {
             width: 100%;
+            max-width: 100%;
             position: relative;
+            overflow: hidden;
+        }
+
+        .lace-wrapper {
+            width: 100%;
+            max-width: 100%;
         }
 
         .lace-wrapper img,
-        .biodata-note img,
+        .biodata-note > img,
         .camera-wrapper img,
         .childhood-photo img {
             max-width: 100%;
@@ -35,15 +42,24 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            padding: 8px 12px;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 100%;
+            padding: 8px 10px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            flex: 0 1 auto;
+            max-width: 100%;
         }
 
         .biodata-container {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 24px 20px 48px;
+            padding: 20px 16px 48px;
         }
 
         .biodata-layout {
@@ -51,9 +67,71 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
             align-items: start;
+            width: 100%;
         }
 
-        .biodata-note,
+        /* Prevent pink note image from overlapping biodata text */
+        .biodata-note {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            z-index: 1;
+        }
+
+        .biodata-note > img {
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .note-details {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 440px !important;
+            padding: 16px 18px !important;
+            background: rgba(255, 240, 245, 0.92);
+            border-radius: 16px;
+            z-index: 2;
+        }
+
+        .note-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            text-align: left;
+            margin: 8px 0;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .note-text strong {
+            flex: 0 0 auto;
+        }
+
+        .nickname-value {
+            text-align: right;
+            flex: 1 1 auto;
+        }
+
+        /* Keep camera & selfie cleanly separated from text */
         .camera-wrapper,
         .childhood-photo {
             position: relative !important;
@@ -66,18 +144,28 @@
             max-width: 100% !important;
             min-width: 0 !important;
             margin: 0 auto;
+            z-index: 1;
         }
 
-        .note-details {
-            text-align: justify;
-            text-justify: inter-word;
-            width: 100%;
+        .camera-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
         }
 
-        .note-text {
-            text-align: justify;
-            text-justify: inter-word;
-            margin: 6px 0;
+        .camera-selfie,
+        .pink-camera {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 360px !important;
+            height: auto !important;
+            margin: 0 auto;
         }
 
         .hobbies-label,
@@ -97,6 +185,7 @@
             padding: 18px 20px;
             text-align: justify;
             text-justify: inter-word;
+            z-index: 1;
         }
 
         .hobbies-label p,
@@ -108,7 +197,6 @@
             margin: 6px 0;
         }
 
-        /* Hide decorative floating arrows so they never break alignment across devices */
         .biodata-arrow,
         .nickname-arrow,
         .personality-arrow,
@@ -132,26 +220,38 @@
         /* Phone (max-width: 640px) */
         @media (max-width: 640px) {
             .biodata-container {
-                padding: 16px 12px 32px;
+                padding: 14px 12px 32px;
             }
 
             nav {
-                gap: 6px;
+                gap: 5px;
+                padding: 8px 6px;
             }
 
             nav a {
-                font-size: 12px;
-                padding: 6px 10px;
+                font-size: 11.5px;
+                padding: 5px 8px;
             }
 
             .biodata-header h1 {
-                font-size: clamp(24px, 7vw, 32px);
+                font-size: clamp(22px, 7vw, 30px);
                 text-align: center;
+                margin: 8px 0;
             }
 
             .biodata-layout {
                 grid-template-columns: 1fr;
-                gap: 16px;
+                gap: 18px;
+            }
+
+            .note-details {
+                padding: 14px !important;
+                font-size: 13.5px;
+            }
+
+            .camera-selfie,
+            .pink-camera {
+                max-width: 280px !important;
             }
 
             .hobbies-label,
