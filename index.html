@@ -7,14 +7,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lilita+One&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Responsive adjustments for Laptop, Tablet, and Phone */
+        /* Reset & base responsive rules */
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
         html, body {
+            width: 100%;
             max-width: 100%;
             overflow-x: hidden;
+            margin: 0;
         }
 
         .container {
@@ -40,6 +42,39 @@
             padding: 8px 12px;
         }
 
+        /* Fix narrow text wrapping on mobile/tablet/laptop */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .hero-text {
+            flex: 1 1 360px;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .hero-text h1,
+        .hero-text p {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+        }
+
+        .hero-image {
+            flex: 0 1 320px;
+            max-width: 100%;
+        }
+
         .hero-image img,
         .polaroid-img-wrap img {
             max-width: 100%;
@@ -53,16 +88,19 @@
             gap: 28px;
             align-items: flex-start;
             justify-content: space-between;
+            width: 100%;
         }
 
         .schedule-section {
             flex: 1 1 360px;
             min-width: 0;
+            max-width: 100%;
         }
 
         .friends-floating-collage {
             flex: 1.4 1 460px;
             min-width: 0;
+            max-width: 100%;
         }
 
         .polaroid-grid-random {
@@ -83,6 +121,23 @@
                 padding: 0 16px;
             }
 
+            .hero {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-text {
+                flex: none;
+                width: 100% !important;
+            }
+
+            .hero-image {
+                flex: none;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
             .schedule-friends-row {
                 flex-direction: column;
                 align-items: stretch;
@@ -91,8 +146,8 @@
 
             .schedule-section,
             .friends-floating-collage {
-                flex: 1 1 100%;
-                width: 100%;
+                flex: none;
+                width: 100% !important;
             }
 
             .polaroid-grid-random {
@@ -104,7 +159,7 @@
         /* Phone (max-width: 640px) */
         @media (max-width: 640px) {
             .container {
-                padding: 0 12px;
+                padding: 0 14px;
             }
 
             nav {
@@ -112,30 +167,39 @@
             }
 
             nav a {
-                font-size: 13px;
+                font-size: 12px;
                 padding: 6px 10px;
             }
 
             .hero {
                 flex-direction: column;
-                align-items: center;
-                text-align: center;
+                align-items: stretch;
+                text-align: left;
                 gap: 16px;
             }
 
+            .hero-text {
+                flex: none;
+                width: 100% !important;
+                padding: 0 4px;
+            }
+
             .hero-text h1 {
-                font-size: clamp(24px, 7vw, 34px);
+                font-size: clamp(26px, 7vw, 34px) !important;
+                line-height: 1.2 !important;
+                text-align: left !important;
             }
 
             .hero-text p {
-                font-size: 14px;
-                line-height: 1.6;
-                text-align: left;
+                font-size: 14.5px !important;
+                line-height: 1.65 !important;
+                text-align: left !important;
             }
 
             .hero-image {
+                flex: none;
                 width: 100%;
-                max-width: 260px;
+                max-width: 250px;
                 margin: 0 auto;
             }
 
