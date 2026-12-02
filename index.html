@@ -2,28 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>My Personal Website</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lilita+One&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Reset & base responsive rules */
+        /* Reset & strict viewport fit across Laptop, Tablet, and Phone */
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        html, body {
+        html {
             width: 100%;
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
             margin: 0;
         }
 
+        main,
+        section,
+        header,
+        footer,
+        article,
+        div {
+            max-width: 100%;
+        }
+
         .container {
-            width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 20px;
+            width: 100% !important;
+            max-width: 1280px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
         }
 
         .welcome-curve {
@@ -40,6 +55,7 @@
             justify-content: center;
             gap: 10px;
             padding: 8px 12px;
+            width: 100%;
         }
 
         /* Hero Section */
@@ -49,8 +65,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 24px;
-            width: 100%;
-            max-width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
         }
 
         .hero-text {
@@ -73,12 +90,19 @@
         .hero-image {
             flex: 0 1 320px;
             max-width: 100%;
+            min-width: 0;
+        }
+
+        .hero-image img,
+        .polaroid-img-wrap img,
+        .decoration-ribbon,
+        .decoration-flowers {
+            max-width: 100%;
+            height: auto;
         }
 
         .hero-image img,
         .polaroid-img-wrap img {
-            max-width: 100%;
-            height: auto;
             display: block;
         }
 
@@ -89,8 +113,9 @@
             gap: 28px;
             align-items: flex-start;
             justify-content: space-between;
-            width: 100%;
-            max-width: 100%;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
         }
 
         .schedule-section {
@@ -100,7 +125,6 @@
             min-width: 0 !important;
         }
 
-        /* Prevent Class Schedule card from overflowing horizontally */
         .schedule-machine,
         .receipt-paper,
         .receipt-header,
@@ -122,6 +146,7 @@
         .receipt-table {
             width: 100% !important;
             max-width: 100% !important;
+            min-width: 0 !important;
             table-layout: fixed;
             border-collapse: collapse;
         }
@@ -150,7 +175,7 @@
         /* Tablet (max-width: 1024px) */
         @media (max-width: 1024px) {
             .container {
-                padding: 0 16px;
+                padding: 0 16px !important;
             }
 
             .hero {
@@ -196,25 +221,30 @@
 
         /* Phone (max-width: 640px) */
         @media (max-width: 640px) {
+            html, body {
+                touch-action: pan-y;
+            }
+
             .container {
-                padding: 0 12px;
+                padding: 0 10px !important;
             }
 
             nav {
                 gap: 6px;
+                padding: 8px 6px;
             }
 
             nav a {
                 font-size: 12px;
-                padding: 6px 10px;
+                padding: 6px 9px;
             }
 
             .hero {
                 flex-direction: column;
                 align-items: stretch;
                 text-align: left;
-                gap: 16px;
-                padding: 18px 14px !important;
+                gap: 14px;
+                padding: 16px 12px !important;
             }
 
             .hero-text {
@@ -224,14 +254,14 @@
             }
 
             .hero-text h1 {
-                font-size: clamp(24px, 7vw, 32px) !important;
+                font-size: clamp(24px, 6.8vw, 32px) !important;
                 line-height: 1.2 !important;
                 text-align: left !important;
             }
 
             .hero-text p {
                 font-size: 14px !important;
-                line-height: 1.65 !important;
+                line-height: 1.6 !important;
                 text-align: left !important;
             }
 
@@ -242,47 +272,57 @@
                 margin: 0 auto;
             }
 
-            /* Fit Class Schedule cleanly inside mobile viewport */
+            /* Strict mobile fit for Class Schedule card */
+            .schedule-section {
+                padding: 0 !important;
+            }
+
             .schedule-machine {
-                padding: 14px 10px !important;
+                padding: 10px 8px !important;
                 width: 100% !important;
                 max-width: 100% !important;
+                border-radius: 18px !important;
             }
 
             .receipt-paper {
-                padding: 16px 10px !important;
+                padding: 14px 8px !important;
                 width: 100% !important;
                 max-width: 100% !important;
             }
 
             .receipt-header h2 {
-                font-size: 20px !important;
+                font-size: 18px !important;
+                letter-spacing: 0.5px;
             }
 
             .receipt-subtitle {
-                font-size: 11px !important;
+                font-size: 10.5px !important;
             }
 
             .receipt-table th:nth-child(1),
             .receipt-table td:nth-child(1) {
-                width: 17%;
+                width: 16%;
             }
 
             .receipt-table th:nth-child(2),
             .receipt-table td:nth-child(2) {
-                width: 53%;
+                width: 52%;
             }
 
             .receipt-table th:nth-child(3),
             .receipt-table td:nth-child(3) {
-                width: 30%;
+                width: 32%;
             }
 
             .receipt-table th,
             .receipt-table td {
-                font-size: 11.5px !important;
-                padding: 6px 3px !important;
-                line-height: 1.35 !important;
+                font-size: 11px !important;
+                padding: 5px 2px !important;
+                line-height: 1.3 !important;
+            }
+
+            .receipt-note {
+                font-size: 11px !important;
             }
 
             .polaroid-grid-random {
@@ -300,7 +340,7 @@
                 bottom: auto !important;
                 margin: 0 auto;
                 width: 100%;
-                max-width: 320px;
+                max-width: 310px;
             }
         }
     </style>
